@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}
+    detail
+{% endblock %}
+
+{% block main %}
+    <h1>📚 Product Detail page</h1>
+
+    <div class="Products">
+        <div class="book-card">
+            <h2>{{ products.title }}</h2>
+            <p>{{ products.description }}</p>
+            <p>{{ products.created_time }}</p>
+            <p>{{ products.updated_time }}</p>
+            <a href="{% url 'product_list' %}">
+                <button>detail</button>
+            </a>
+        </div>
+    </div>
+
+{% endblock %}
+

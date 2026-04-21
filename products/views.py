@@ -1,0 +1,74 @@
+from django.shortcuts import render,redirect
+
+import products
+from .forms import ProductForm
+from .models import Products
+
+
+
+# Create your views here.
+"""
+foydalanuvchidan kelgan http so'rovini qayta ishlovchi
+ funksiya yoki sinf
+
+
+"""
+
+
+# def products_list(request):
+#     product=Products.objects.all()
+#     return render(request,'products/list.html',{'product':product})
+#
+# def products_list(request):
+#     product = Products.objects.all()
+#     return render(request, 'products_list.html', {'product': product})
+
+from django.http import HttpResponse
+
+
+def product_list(request):
+    products = Products.objects.all()
+    return render(request, 'products/list.html', {'products': products})
+    # return HttpResponse("Product list")
+
+
+def product_detail(request, pk):
+    productdetail=Products.objects.filter(pk=pk).first()
+    return render(request, 'products/detail.html', {'productdetail': productdetail})
+
+def product_create_form(request):
+    form = ProductForm()
+    return render(request, 'products/create.html', {'form': form})
+
+def product_create(request):
+    form = ProductForm(request.POST)
+    if form.is_valid():
+        form.save()
+        return redirect('product_list')
+    return render(request, 'products/create.html', {'form': form})
+    # data=request.POST
+    # product=Products(name=data.get("name"),price=data.get("price"),description=data.get("description"))
+    # product.save()
+    # return redirect('product_list')
+
+
+def product_update_form(request, pk):
+    products = Products.objects.filter(pk=pk).first()
+    form = ProductForm(instance=products)
+    return render(request, 'products/update.html', {'form': form, 'products': products})
+
+
+def product_update(request, pk=None):
+    products = Products.objects.filter(pk=pk).first()
+    form = ProductForm(instance=products, data=request.POST)
+    if form.is_valid():
+        form.save()
+        return redirect('product_list')
+    return render(request, 'products/update.html', {'form': form, 'products': products})
+
+
+
+def product_delete(request, pk):
+    Products.objects.filter(id=pk).delete()
+    return redirect('product_list')
+
