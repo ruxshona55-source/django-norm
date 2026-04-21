@@ -2,7 +2,7 @@ from django.db import models
 
 class ProductsAdmin(models.Model):
 
-     = models.CharField(max_length=100)
+    fors_name= models.CharField(max_length=100)
     last_name = models.CharField(max_length=100)
     birth_date = models.DateField()
     class Meta:
