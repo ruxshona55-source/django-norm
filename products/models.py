@@ -28,6 +28,8 @@ class Products(models.Model):
 crud modellarini yozish postgres
 py code->orm->sqlga ogirilb cursor.excute()(database ga yoziladi)
 python manage.py shell
+
 """
+#
 
 # Create your models here.
