@@ -6,6 +6,7 @@ from .models import Products
 
 
 
+
 # Create your views here.
 """
 foydalanuvchidan kelgan http so'rovini qayta ishlovchi
@@ -69,6 +70,6 @@ def product_update(request, pk=None):
 
 
 def product_delete(request, pk):
-    Products.objects.filter(id=pk).delete()
-    return redirect('product_list')
+    product_del=Products.objects.filter(pk=pk).first()
+    return render(request, 'products/detail.html', {'product_del': product_del})
 

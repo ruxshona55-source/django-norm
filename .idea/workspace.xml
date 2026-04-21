@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="ALL" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="2f5ddee0-efcd-4b28-8e58-036b4362354d" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/db.sqlite3" beforeDir="false" afterPath="$PROJECT_DIR$/db.sqlite3" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/products/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/products/admin.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/products/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/products/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/products/delete.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/products/delete.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/products/detail.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/products/detail.html" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+        <option value="HTML File" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 0,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3CUEAT5O8IriaRiaGC66O31eum7" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
+    &quot;Django Server.PythonProject9.executor&quot;: &quot;Run&quot;,
+    &quot;Django Server.Unnamed.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Python.settings.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.OpenDjangoStructureViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;django.template.preview.state&quot;: &quot;SHOW_EDITOR_AND_PREVIEW&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/mohigul/Загрузки/Telegram Desktop/111/PythonProject9&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  },
+  &quot;keyToStringList&quot;: {
+    &quot;DatabaseDriversLRU&quot;: [
+      &quot;postgresql&quot;
+    ]
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-b63d5a1f7c97-b61e75351b1f-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-261.22158.340" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="2f5ddee0-efcd-4b28-8e58-036b4362354d" name="Changes" comment="" />
+      <created>1776431604471</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1776431604471</updated>
+      <workItem from="1776431605475" duration="174000" />
+      <workItem from="1776431793159" duration="171000" />
+      <workItem from="1776431984406" duration="29000" />
+      <workItem from="1776432033842" duration="16000" />
+      <workItem from="1776432067262" duration="37000" />
+      <workItem from="1776432119286" duration="22000" />
+      <workItem from="1776432152351" duration="17000" />
+      <workItem from="1776432230095" duration="2709000" />
+      <workItem from="1776481527685" duration="1103000" />
+      <workItem from="1776482673962" duration="5091000" />
+      <workItem from="1776497125869" duration="1031000" />
+      <workItem from="1776498231457" duration="24000" />
+      <workItem from="1776498347781" duration="1065000" />
+      <workItem from="1776499429791" duration="137000" />
+      <workItem from="1776499668592" duration="1692000" />
+      <workItem from="1776501379368" duration="671000" />
+      <workItem from="1776502155697" duration="224000" />
+      <workItem from="1776502400914" duration="10000" />
+      <workItem from="1776502421750" duration="19000" />
+      <workItem from="1776502461851" duration="250000" />
+      <workItem from="1776502774077" duration="4403000" />
+      <workItem from="1776519179390" duration="46000" />
+      <workItem from="1776519242406" duration="258000" />
+      <workItem from="1776519517393" duration="15000" />
+      <workItem from="1776519544931" duration="2594000" />
+      <workItem from="1776522213609" duration="94000" />
+      <workItem from="1776522385878" duration="88000" />
+      <workItem from="1776522498524" duration="307000" />
+      <workItem from="1776541851307" duration="776000" />
+      <workItem from="1776566356217" duration="6197000" />
+      <workItem from="1776591086514" duration="2482000" />
+      <workItem from="1776595812861" duration="195000" />
+      <workItem from="1776596072736" duration="237000" />
+      <workItem from="1776644522338" duration="29000" />
+      <workItem from="1776644575595" duration="376000" />
+      <workItem from="1776685067367" duration="1279000" />
+      <workItem from="1776769808556" duration="670000" />
+      <workItem from="1776770538533" duration="106000" />
+      <workItem from="1776770699874" duration="1206000" />
+      <workItem from="1776772075258" duration="3724000" />
+      <workItem from="1776775828770" duration="195000" />
+      <workItem from="1776776070192" duration="17000" />
+      <workItem from="1776776102117" duration="37000" />
+      <workItem from="1776776218291" duration="14000" />
+      <workItem from="1776776381865" duration="138000" />
+      <workItem from="1776776688266" duration="2306000" />
+      <workItem from="1776779039672" duration="7000" />
+      <workItem from="1776779138701" duration="207000" />
+      <workItem from="1776779440628" duration="25000" />
+      <workItem from="1776779519033" duration="14000" />
+      <workItem from="1776779562300" duration="308000" />
+      <workItem from="1776780099215" duration="1607000" />
+      <workItem from="1776781845798" duration="498000" />
+      <workItem from="1776792147064" duration="318000" />
+      <workItem from="1776792509690" duration="2648000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/main.py</url>
+          <line>8</line>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/PythonProject9$settings.coverage" NAME="settings Coverage Results" MODIFIED="1776775979058" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/core" />
+  </component>
+</project>

@@ -10,7 +10,7 @@ class Products(admin.ModelAdmin):
 
 @admin.register(ProductsAdmin)
 class ProductsAdmin(admin.ModelAdmin):
-    list_display = ('last_name','first_name')
+    list_display = ('last_name','fors_name')
 
 # admin.site.register(Products)
 # admin.site.register(ProductsAdmin)
