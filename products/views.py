@@ -1,3 +1,4 @@
+from django.db.models import Q
 from django.shortcuts import render,redirect
 
 import products
@@ -28,13 +29,18 @@ from django.http import HttpResponse
 
 
 def product_list(request):
+    search=request.GET.get('search','')
+    # products=Products.objects.filter(is_active=True)
     products = Products.objects.all()
-    return render(request, 'products/list.html', {'products': products})
+    if search:
+        products = products.filter(Q(title__icontains=search) | Q(description__icontains=search))
+    return render(request, 'products/list.html', {'products': products, 'search': search})
     # return HttpResponse("Product list")
 
 
 def product_detail(request, pk):
-    productdetail=Products.objects.filter(pk=pk).first()
+    # productdetail=Products.objects.filter(pk=pk,is_active=True).first()
+    productdetail= Products.objects.filter(pk=pk).first()
     return render(request, 'products/detail.html', {'productdetail': productdetail})
 
 def product_create_form(request):
@@ -69,7 +75,9 @@ def product_update(request, pk=None):
 
 
 
-def product_delete(request, pk):
-    product_del=Products.objects.filter(pk=pk).first()
-    return render(request, 'products/detail.html', {'product_del': product_del})
+def product_delete(request, pk=None):
+    # Products.objects.filter(id=pk,is_active=True).update(is_active=False)
+    Products.objects.filter(id=pk).delete()
+
+    return render(request, 'products/detail.html')
 

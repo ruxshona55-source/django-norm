@@ -1,21 +1,23 @@
 from django.db import models
 
-class ProductsAdmin(models.Model):
+from common.models import BaseModel, DeletedModel
 
-    fors_name= models.CharField(max_length=100)
+
+class ProductsAdmin(BaseModel,DeletedModel):
+
+    first_name= models.CharField(max_length=100)
     last_name = models.CharField(max_length=100)
     birth_date = models.DateField()
     class Meta:
         db_table = 'products_admin'
         ordering = ['-birth_date']
 
-class Products(models.Model):
+class Products(BaseModel, DeletedModel):
     name = models.CharField(max_length=200)
     category = models.CharField(max_length=200)
     praduct_admin=models.ManyToManyField(ProductsAdmin,related_name='products')
     description = models.TextField()
     price = models.FloatField()
-    created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return self.name
