@@ -4,20 +4,23 @@ from common.models import BaseModel, DeletedModel
 
 
 class ProductsAdmin(BaseModel,DeletedModel):
-
     first_name= models.CharField(max_length=100)
     last_name = models.CharField(max_length=100)
     birth_date = models.DateField()
+    # is_active = models.BooleanField(default=True)
+    def __str__(self):
+        return f'{self.first_name} {self.last_name}'
     class Meta:
         db_table = 'products_admin'
         ordering = ['-birth_date']
 
-class Products(BaseModel, DeletedModel):
-    name = models.CharField(max_length=200)
-    category = models.CharField(max_length=200)
-    praduct_admin=models.ManyToManyField(ProductsAdmin,related_name='products')
+class Products(DeletedModel, BaseModel):
+    name = models.CharField(max_length=205)
+    category = models.CharField(max_length=205)
     description = models.TextField()
     price = models.FloatField()
+    praduct_admin = models.ManyToManyField(ProductsAdmin, related_name='products')
+    # is_active = models.BooleanField(default=True)
 
     def __str__(self):
         return self.name

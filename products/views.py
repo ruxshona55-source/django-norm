@@ -1,3 +1,4 @@
+from django.core.paginator import Paginator
 from django.db.models import Q
 from django.shortcuts import render,redirect
 
@@ -30,11 +31,16 @@ from django.http import HttpResponse
 
 def product_list(request):
     search=request.GET.get('search','')
+    page = request.GET.get('page')
     # products=Products.objects.filter(is_active=True)
     products = Products.objects.all()
     if search:
-        products = products.filter(Q(title__icontains=search) | Q(description__icontains=search))
-    return render(request, 'products/list.html', {'products': products, 'search': search})
+        products = products.filter(Q(name__icontains=search) | Q(description__icontains=search))
+    else:
+        products=Products.objects.all()
+    paginator = Paginator(products, 5)
+    products = paginator.get_page(page)
+    return render(request, 'products/list.html', {'products': products, 'search': search , 'page_per': int(page)-1})
     # return HttpResponse("Product list")
 
 

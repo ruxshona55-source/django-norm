@@ -42,7 +42,7 @@
         </li>
       </ul>
       <form class="d-flex" method="get" action="{% url 'product_list' %}">
-        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"name="search" value="{search}}">
+        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" name="search" value="{{ search }}">
         <button class="btn btn-outline-success" type="submit">Search</button>
       </form>
     </div>
