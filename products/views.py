@@ -31,7 +31,7 @@ from django.http import HttpResponse
 
 def product_list(request):
     search=request.GET.get('search','')
-    page = request.GET.get('page')
+    page = request.GET.get('page',1)
     # products=Products.objects.filter(is_active=True)
     products = Products.objects.all()
     if search:
@@ -40,7 +40,7 @@ def product_list(request):
         products=Products.objects.all()
     paginator = Paginator(products, 5)
     products = paginator.get_page(page)
-    return render(request, 'products/list.html', {'products': products, 'search': search , 'page_per': int(page)-1})
+    return render(request, 'products/list.html', {'products': products, 'search': search , 'page_per': int(page) - 1})
     # return HttpResponse("Product list")
 
 
