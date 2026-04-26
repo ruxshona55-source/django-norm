@@ -36,19 +36,23 @@ def product_list(request):
     products = Products.objects.all()
     if search:
         products = products.filter(Q(name__icontains=search) | Q(description__icontains=search))
-    else:
-        products=Products.objects.all()
-    paginator = Paginator(products, 5)
+    paginator = Paginator(products, 3)
     products = paginator.get_page(page)
     return render(request, 'products/list.html', {'products': products, 'search': search , 'page_per': int(page) - 1})
     # return HttpResponse("Product list")
 
 
-def product_detail(request, pk):
-    # productdetail=Products.objects.filter(pk=pk,is_active=True).first()
-    productdetail= Products.objects.filter(pk=pk).first()
-    return render(request, 'products/detail.html', {'productdetail': productdetail})
+# def product_detail(request, pk):
+#     # productdetail=Products.objects.filter(pk=pk,is_active=True).first()
+#     productdetail= Products.objects.filter(pk=pk).first()
+#     return render(request, 'products/detail.html', {'productdetail': productdetail})
+from django.shortcuts import render, get_object_or_404
 
+def product_detail(request, pk):
+    productdetail = get_object_or_404(Products, pk=pk)
+    return render(request, 'products/detail.html', {
+        'productdetail': productdetail
+    })
 def product_create_form(request):
     form = ProductForm()
     return render(request, 'products/create.html', {'form': form})

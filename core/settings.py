@@ -42,6 +42,8 @@ INSTALLED_APPS = [
 #     local
     'products',
     'common',
+    'accounts',
+
 
 ]
 

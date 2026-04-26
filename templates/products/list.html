@@ -19,49 +19,46 @@
             <a href="{% url 'product_delete' product.id %}">
                         <button>delete</button></a>
 
-
-
-
         </div>
         {% endfor %}
 
     </div>
     <nav aria-label="Pagination">
-  <ul class="pagination">
+      <ul class="pagination">
 
-    {% if products.has_previous %}
-      <li class="page-item">
-        <a class="page-link" href="?search={{ search }}&page={{ products.previous_page_number }}">Previous</a>
-      </li>
-    {% else %}
-      <li class="page-item disabled">
-        <a class="page-link" href="#">Previous</a>
-      </li>
-    {% endif %}
+        {% if products.has_previous %}
+          <li class="page-item">
+            <a class="page-link" href="?search={{ search }}&page={{ products.previous_page_number }}">Previous</a>
+          </li>
+        {% else %}
+          <li class="page-item disabled">
+            <a class="page-link" href="#">Previous</a>
+          </li>
+        {% endif %}
 
-    {% for num in products.paginator.page_range %}
-      {% if num == products.number %}
-        <li class="page-item active">
-          <a class="page-link" href="?search={{ search }}&page={{ num }}">{{ num }}</a>
-        </li>
-      {% else %}
-        <li class="page-item">
-          <a class="page-link" href="?search={{ search }}&page={{ num }}">{{ num }}</a>
-        </li>
-      {% endif %}
-    {% endfor %}
+        {% for num in products.paginator.page_range %}
+          {% if num == products.number %}
+            <li class="page-item active">
+              <a class="page-link" href="?search={{ search }}&page={{ num }}">{{ num }}</a>
+            </li>
+          {% else %}
+            <li class="page-item">
+              <a class="page-link" href="?search={{ search }}&page={{ num }}">{{ num }}</a>
+            </li>
+          {% endif %}
+        {% endfor %}
 
-    {% if products.has_next %}
-      <li class="page-item">
-        <a class="page-link" href="?search={{ search }}&page={{ products.next_page_number }}">Next</a>
-      </li>
-    {% else %}
-      <li class="page-item disabled">
-        <a class="page-link" href="#">Next</a>
-      </li>
-    {% endif %}
+        {% if products.has_next %}
+          <li class="page-item">
+            <a class="page-link" href="?search={{ search }}&page={{ products.next_page_number }}">Next</a>
+          </li>
+        {% else %}
+          <li class="page-item disabled">
+            <a class="page-link" href="#">Next</a>
+          </li>
+        {% endif %}
 
-  </ul>
+      </ul>
 </nav>
 
 {#<nav aria-label="...">#}
