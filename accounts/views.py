@@ -1,5 +1,5 @@
 from django.contrib import redirects
-from django.contrib.auth import login, authenticate
+from django.contrib.auth import login, authenticate, logout
 from django.contrib.auth.models import User
 from django.shortcuts import render,redirect
 
@@ -12,7 +12,7 @@ def register(request):
         form = RegisterForm(request.POST)
         if form.is_valid():
             form.save()
-            return redirect('product_list')
+            return redirect('login')
         return render(request,'accounts/register.htm',{'form':form})
     else:
         form=RegisterForm()
@@ -34,3 +34,7 @@ def login_view(request):
     form =LoginForm()
     return render(request,'accounts/login.html',{'form':form})
 
+
+def logout_view(request):
+    logout(request)
+    return redirect('login')
