@@ -5,7 +5,10 @@
 
 {% block main %}
     <h1>Products list page</h1>
+{#{% if request.user.is_authenticated %}#}
+{% if request.User.Roll == 'poster' %}
     <a href="{% url 'product_create_form' %}"><button>create</button></a>
+{% endif %}
     <div class="products">
         {% for product in products %}
         <div class="container">
@@ -14,10 +17,13 @@
             <p>description:{{ product.description }}</p>
             <a href="{% url 'product_detail' product.id %}">
                         <button>detail</button></a>
+{#        {% if request.user.is_authenticated %}#}
+            {% if request.User.Roll == 'poster' %}
             <a href="{% url 'product_update_form' product.id %}">
                         <button>update</button></a>
             <a href="{% url 'product_delete' product.id %}">
                         <button>delete</button></a>
+        {% endif %}
 
         </div>
         {% endfor %}

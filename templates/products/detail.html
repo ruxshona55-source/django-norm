@@ -15,6 +15,11 @@
             <a href="{% url 'product_list' %}">
                 <button>detail</button>
             </a>
+            {% if request.user.role == 'moderator' %}
+                <a href="{% url 'product_published' product.id %}">
+                    <button>published</button>
+                </a>
+            {% endif %}
         </div>
     </div>
 

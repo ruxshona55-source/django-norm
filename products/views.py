@@ -1,13 +1,15 @@
+from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.db.models import Q
 from django.shortcuts import render,redirect
+from django.urls import reverse_lazy
+
 
 import products
+from accounts.models import UserRoll
+from accounts.utils import login_required_custom, is_poster, is_moderator
 from .forms import ProductForm
-from .models import Products
-
-
-
+from .models import Products, Status
 
 # Create your views here.
 """
@@ -34,6 +36,12 @@ def product_list(request):
     page = request.GET.get('page',1)
     # products=Products.objects.filter(is_active=True)
     products = Products.objects.all()
+    if request.user.is_authenticated and request.user.role== UserRoll.POSTER:
+        products=Products.objects.filter(created_by=request.user)
+    elif request.user.is_authenticated and request.user.role== UserRoll.MODERATOR:
+        products=Products.objects.filter(status=Status.DRAFT)
+    else:
+        products=products.filter(status=Status.PUBLISHED)
     if search:
         products = products.filter(Q(name__icontains=search) | Q(description__icontains=search))
     paginator = Paginator(products, 3)
@@ -53,13 +61,18 @@ def product_detail(request, pk):
     return render(request, 'products/detail.html', {
         'productdetail': productdetail
     })
+@login_required
 def product_create_form(request):
     form = ProductForm()
     return render(request, 'products/create.html', {'form': form})
 
+@login_required
 def product_create(request):
     form = ProductForm(request.POST)
     if form.is_valid():
+        products=form.save(commit=False)
+        products.created_by=request.user
+        products.save()
         form.save()
         return redirect('product_list')
     return render(request, 'products/create.html', {'form': form})
@@ -68,13 +81,15 @@ def product_create(request):
     # product.save()
     # return redirect('product_list')
 
-
+# @login_required
+@is_poster
 def product_update_form(request, pk):
     products = Products.objects.filter(pk=pk).first()
     form = ProductForm(instance=products)
     return render(request, 'products/update.html', {'form': form, 'products': products})
 
-
+# @login_required_custom
+@is_poster
 def product_update(request, pk=None):
     products = Products.objects.filter(pk=pk).first()
     form = ProductForm(instance=products, data=request.POST)
@@ -84,10 +99,17 @@ def product_update(request, pk=None):
     return render(request, 'products/update.html', {'form': form, 'products': products})
 
 
-
+# @login_required_custom
+@is_poster
 def product_delete(request, pk=None):
     # Products.objects.filter(id=pk,is_active=True).update(is_active=False)
     Products.objects.filter(id=pk).delete()
 
     return render(request, 'products/detail.html')
 
+@is_moderator
+def product_published(request, pk):
+    product=Products.objects.filter(pk=pk).first()
+    product.status=Status.PUBLISHED
+    product.save()
+    return redirect('product_list')

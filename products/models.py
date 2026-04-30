@@ -1,7 +1,13 @@
+from django.contrib.auth.models import User
 from django.db import models
+
 
 from common.models import BaseModel, DeletedModel
 
+class Status(models.Model):
+    choices = None
+    PUBLISHED = 'PUBLISHED'
+    DRAFT = 'DRAFT'
 
 class ProductsAdmin(BaseModel,DeletedModel):
     first_name= models.CharField(max_length=100)
@@ -20,6 +26,8 @@ class Products(DeletedModel, BaseModel):
     description = models.TextField()
     price = models.FloatField()
     praduct_admin = models.ManyToManyField(ProductsAdmin, related_name='products')
+    status=models.CharField(max_length=20,choices=Status.choices,default=Status.DRAFT)
+    created_by=models.ForeignKey(User, on_delete=models.SET_NULL, null=True,blank=True)
     # is_active = models.BooleanField(default=True)
 
     def __str__(self):
