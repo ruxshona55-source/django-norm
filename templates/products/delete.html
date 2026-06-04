@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Delete Product
+{% endblock %}
+
+{% block main %}
+    <h1>PRODUCT DELETE</h1>
+
+    <p>Rostdan ham bu mahsulotni o‘chirmoqchimisiz?</p>
+
+    <form method="POST" action="{% url 'product_del' product.id %}">
+        {% csrf_token %}
+        <button type="submit">Delete</button>
+    </form>
+
+    <a href="{% url 'product_list' %}">
+        <button type="button">Back</button>
+    </a>
+
+{% endblock %}

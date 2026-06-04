@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}
+    create
+{% endblock %}
+{% block main %}
+    <h1>PRODUCT CREATE</h1>
+    <form method="POST" action="{% url 'product_create' %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button>saqlash</button>
+    </form>
+    <a href="{% url 'product_list' %}"><button>back</button></a>
+
+
+
+
+{% endblock %}
