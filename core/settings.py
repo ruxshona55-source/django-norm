@@ -48,7 +48,8 @@ INSTALLED_APPS = [
 #     local
     'products',
     'common',
-    'accounts',
+    'files',
+    # 'accounts',
     'accounts.apps.AccountsConfig',
     'transactions',
 
@@ -151,3 +152,8 @@ LOGIN_REDIRECT_URL = reverse_lazy('product_list')
 # AUTH_USER_MODEL = 'accounts.User'
 LOGIN_URL = reverse_lazy('login')
 AUTH_USER_MODEL = 'accounts.User'
+
+
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
